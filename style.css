@@ -1,0 +1,290 @@
+/* --- SCI-FI DESIGN SYSTEM & FONTS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #020205;
+    color: #e0e5ff;
+    overflow-x: hidden;
+}
+
+/* --- THE 3D PARALLAX DEPTH ENGINE --- */
+.parallax-group {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    
+    /* Using CSS fixed positioning to lock the space backdrops behind moving content */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* --- INTERSTELLAR HUD BACKDROPS --- */
+.bg-deep-space {
+    background-image: linear-gradient(rgba(2, 2, 5, 0.4), rgba(2, 2, 5, 0.85)), 
+                      url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1920');
+}
+
+.bg-nebula {
+    background-image: linear-gradient(rgba(2, 2, 5, 0.75), rgba(2, 2, 5, 0.75)), 
+                      url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1920');
+}
+
+.bg-surface {
+    background-image: linear-gradient(rgba(2, 2, 5, 0.85), rgba(2, 2, 5, 0.4)), 
+                      url('https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?q=80&w=1920');
+}
+
+/* --- CONTENT OVERLAY MECHANICS --- */
+.parallax-content {
+    z-index: 5;
+    max-width: 850px;
+}
+
+.telemetry-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(0, 255, 100, 0.1);
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.glow-title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #ffaa00;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px rgba(255, 170, 0, 0.4);
+}
+
+.bold-terminal {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: #00ff66;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(0, 255, 100, 0.3);
+    margin-bottom: 40px;
+}
+
+p {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    color: #a5adc4;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* --- SOLID TACTICAL TELEMETRY BLOCKS --- */
+.data-block {
+    min-height: 65vh;
+    background-color: #05060f;
+    display: flex;
+    align-items: center;
+    padding: 100px 10%;
+    border-top: 1px solid rgba(0, 255, 100, 0.1);
+    border-bottom: 1px solid rgba(0, 255, 100, 0.1);
+}
+
+.carbon-theme {
+    background-color: #0a050f;
+    border-top: 1px solid rgba(255, 0, 170, 0.1);
+    border-bottom: 1px solid rgba(255, 0, 170, 0.1);
+}
+
+.hud-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 70px;
+}
+
+.inverted {
+    flex-direction: row-reverse;
+}
+
+.info-panel {
+    flex: 1.2;
+}
+
+.index-tag {
+    display: block;
+    font-size: 0.9rem;
+    color: #6a779d;
+    margin-bottom: 12px;
+}
+
+.info-panel h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    color: #00ff66;
+    letter-spacing: 1px;
+}
+
+.carbon-theme .info-panel h2 {
+    color: #ff00aa;
+}
+
+.info-panel p {
+    margin: 0;
+    max-width: 100%;
+}
+
+/* --- PROCEDURAL SCREEN GRAPHICS --- */
+.graphics-panel {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+}
+
+.radar-circle {
+    width: 240px;
+    height: 240px;
+    border: 2px dashed #00ff66;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,255,100,0.05), 0 0 30px rgba(0,255,100,0.05);
+}
+
+.scan-text {
+    font-size: 0.8rem;
+    color: #00ff66;
+    font-weight: bold;
+}
+
+.telemetry-box {
+    width: 260px;
+    height: 160px;
+    border: 1px solid #ff00aa;
+    background: rgba(255, 0, 170, 0.02);
+    padding: 30px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.bar {
+    width: 30px;
+    background: #ff00aa;
+}
+.bar-1 { height: 60%; }
+.bar-2 { height: 90%; }
+.bar-3 { height: 40%; }
+
+.matrix-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 0.75rem;
+    color: #ff00aa;
+}
+
+/* --- SYSTEM CONTROL SWITCH BUTTONS --- */
+.terminal-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background: transparent;
+    color: #00ff66;
+    border: 2px solid #00ff66;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(0,255,100,0.15);
+    transition: all 0.2s ease;
+}
+
+.terminal-btn:hover {
+    background: #00ff66;
+    color: #020205;
+    box-shadow: 0 0 30px rgba(0,255,100,0.4);
+    transform: translateY(-2px);
+}
+
+.hud-arrow {
+    margin-top: 40px;
+    font-size: 2.2rem;
+    color: #00ff66;
+    animation: radarPulse 2s infinite;
+}
+
+@keyframes radarPulse {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-8px); }
+}
+
+/* --- HUD ALERT INTERACTION LAYERS --- */
+.hud-alert-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(2, 2, 5, 0.95);
+    border: 2px solid #00ff66;
+    box-shadow: 0 0 40px rgba(0, 255, 100, 0.4);
+    padding: 30px 50px;
+    z-index: 9999;
+    border-radius: 4px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hud-alert-box.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.alert-status {
+    display: block;
+    color: #00ff66;
+    font-weight: bold;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(0, 255, 100, 0.6);
+}
+
+.alert-content p {
+    color: #ffffff;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* UI responsive layout adjustments */
+@media (max-width: 850px) {
+    .hud-container, .inverted {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    .parallax-group {
+        background-attachment: scroll;
+    }
+}

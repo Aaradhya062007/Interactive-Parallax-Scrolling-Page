@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBITAL // Interstellar Exploration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include AOS Library for clean data panel reveals -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LAYER 1: Deep Space Launch Terminal -->
+    <section class="parallax-group bg-deep-space">
+        <div class="parallax-content" data-aos="fade-up" data-aos-duration="1200">
+            <span class="telemetry-badge">MISSION CONTROL: ONLINE</span>
+            <h1>PROJECT HORIZON</h1>
+            <p>Initiating descent protocols through the outer rim atmospheric layers.</p>
+            <div class="hud-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- LAYER 2: Telemetry Data Panel 1 -->
+    <section class="data-block">
+        <div class="hud-container">
+            <div class="info-panel" data-aos="fade-right">
+                <span class="index-tag">// DATA_LOG_01</span>
+                <h2>Atmospheric Entry</h2>
+                <p>Telemetry nodes register a heavy thermal buildup along the external shielding arrays. Adjusting angular orientation by $-14.6^\circ$ to minimize kinetic friction drag forces across the ionosphere mesh matrix.</p>
+            </div>
+            <div class="graphics-panel" data-aos="zoom-in">
+                <div class="radar-circle">
+                    <span class="scan-text">SCANNING CORE...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYER 3: Nebula Orbit Parallax Bridge -->
+    <section class="parallax-group bg-nebula">
+        <div class="parallax-content" data-aos="fade-up">
+            <h2 class="glow-title">COSMIC ANOMALY DETECTED</h2>
+            <p>Background radiation spiking to $420\text{ TeV}$. Core systems operating within stable parameters.</p>
+        </div>
+    </section>
+
+    <!-- LAYER 4: Telemetry Data Panel 2 -->
+    <section class="data-block carbon-theme">
+        <div class="hud-container inverted">
+            <div class="info-panel" data-aos="fade-left">
+                <span class="index-tag">// DATA_LOG_02</span>
+                <h2>Sub-Surface Mapping</h2>
+                <p>Deploying quantum lidar pulses down through the dense cloud deck. Initial topography rendering indicates massive crystalline geological structures rich in heavy elements and anomalous energetic fields.</p>
+            </div>
+            <div class="graphics-panel" data-aos="zoom-in">
+                <div class="telemetry-box">
+                    <div class="bar bar-1"></div>
+                    <div class="bar bar-2"></div>
+                    <div class="bar bar-3"></div>
+                    <span class="matrix-label">LIDAR_FEED</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYER 5: Mission Destination Terminal -->
+    <section class="parallax-group bg-surface">
+        <div class="parallax-content" data-aos="fade-up">
+            <h1 class="bold-terminal">TOUCHDOWN IMMINENT</h1>
+            <a href="#" id="colony-btn" class="terminal-btn">Establish Colony Link</a>
+        </div>
+    </section>
+
+    <!-- FLOATING HUD POPUP COMPONENT -->
+    <div id="hud-alert" class="hud-alert-box">
+        <div class="alert-content">
+            <span class="alert-status">>> LINK ESTABLISHED <<</span>
+            <p>COLONY INTEGRATION SECURE. SECURE CHANNEL APPLIED.</p>
+        </div>
+    </div>
+
+    <!-- CORE DEPENDENCIES & LOGIC CONTROLS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Scroll Animations Engine
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true
+        });
+
+        // Handle Colony Link Button Click Interaction
+        document.getElementById('colony-btn').addEventListener('click', function(e) {
+            e.preventDefault(); // Prevents page jumping
+            
+            const alertBox = document.getElementById('hud-alert');
+            
+            // Show the glowing alert box
+            alertBox.classList.add('show');
+            
+            // Automatically hide it after 3 seconds
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
